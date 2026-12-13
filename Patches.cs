@@ -20,11 +20,7 @@ static class ProbabilityPatch
         ReelbugGroup.ReelbugProbability[] filtered = [];
 
         if (OnlyFish.Value == FishingMode.UndiscoveredOnly)
-            filtered = [.. __instance.reelbugGroup.Where(r =>
-            {
-                var item = r.Reelbug.GetCollectibleItem();
-                return item != null && item.GetSavedAmount() < 1;
-            })];
+            filtered = [.. __instance.reelbugGroup.Where(r => r.Reelbug.GetCollectibleReelbug() is CollectableItemReelbug item && !item.IsListedInCollection())];
         else
             filtered = [.. __instance.reelbugGroup.Where(r => !r.Reelbug.name.StartsWith("Junk"))];
 
