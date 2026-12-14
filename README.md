@@ -6,4 +6,5 @@ Faster fishing.
 
 - No Junk Items
 - Only Undiscovered Fish
+- Change Lure Anytime
 - Wait Time Multiplier
